@@ -557,22 +557,6 @@
   color: var(--card-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .catalog-card {
-    --glass: rgb(36 36 36 / 55%);
-    --glass-edge: rgb(255 255 255 / 16%);
-    --glass-line: rgb(255 255 255 / 14%);
-    --card-muted: rgb(255 255 255 / 85%);
-  }
-}
-
-:root[data-theme='dark'] .catalog-card {
-  --glass: rgb(36 36 36 / 55%);
-  --glass-edge: rgb(255 255 255 / 16%);
-  --glass-line: rgb(255 255 255 / 14%);
-  --card-muted: rgb(255 255 255 / 85%);
-}
-
 @media (max-width: 640px) {
   .synopsis {
     max-width: 22rem;
@@ -764,4 +748,49 @@
   .home-book__cover {
     transition: none;
   }
+}
+
+/* Home — orbit mode: the cards float clockwise around the name (see useOrbit.js).
+   Without it (phones, reduced motion) the wrappers vanish and the grid above applies. */
+
+.orbit-item {
+  display: contents;
+}
+
+.home-board--orbit {
+  position: relative;
+  display: block;
+  height: clamp(760px, 92vh, 880px);
+  padding: 0;
+  margin: 1rem 0 3rem;
+}
+
+.home-board--orbit .home-board__intro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 12;
+  width: min(29rem, 46%);
+  transform: translate(-50%, -50%);
+}
+
+.home-board--orbit .orbit-item {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190px; /* same size as the static layout, so the record fits */
+  will-change: transform;
+}
+
+.home-board--orbit .orbit-item:hover,
+.home-board--orbit .orbit-item:focus-within {
+  z-index: 40 !important;
+}
+
+/* In orbit the float supplies the tilt and position, so drop the pinboard offsets */
+.home-board--orbit .board-card {
+  --tilt: 0deg;
+  width: 100%;
+  margin: 0 !important;
 }

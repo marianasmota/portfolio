@@ -1,6 +1,5 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { profile } from '../data/content'
-import ThemeToggle from './ThemeToggle'
 
 function Header() {
   const { pathname, hash } = useLocation()
@@ -26,7 +25,6 @@ function Header() {
           >
             Contact
           </Link>
-          <ThemeToggle />
         </nav>
       </div>
     </header>

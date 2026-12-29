@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { profile, projects } from '../data/content'
 import Contact from '../components/Contact'
 import { CompactCatalog } from '../components/CatalogCard'
+import { useOrbit } from '../components/useOrbit'
 
 const base = import.meta.env.BASE_URL
 
@@ -15,24 +16,32 @@ const areas = {
 
 function BoardCard({ to, area, eyebrow, title, book, children }) {
   return (
-    <Link
-      className={`board-card board-card--${area}${book ? ' board-card--book' : ''}`}
-      to={to}
-      style={{ gridArea: area }}
-    >
-      <span className="board-card__label">
-        {eyebrow && <span className="board-card__eyebrow">{eyebrow}</span>}
-        {title}
-      </span>
-      <div className="board-card__frame">{children}</div>
-    </Link>
+    // .orbit-item is what moves in orbit mode; in the static grid it is display: contents
+    <div className="orbit-item" data-orbit={area}>
+      <Link
+        className={`board-card board-card--${area}${book ? ' board-card--book' : ''}`}
+        to={to}
+        style={{ gridArea: area }}
+      >
+        <span className="board-card__label">
+          {eyebrow && <span className="board-card__eyebrow">{eyebrow}</span>}
+          {title}
+        </span>
+        <div className="board-card__frame">{children}</div>
+      </Link>
+    </div>
   )
 }
 
 function Home() {
+  const { ref: orbitRef, enabled: orbiting } = useOrbit()
+
   return (
     <>
-      <section className="home-board">
+      <section
+        ref={orbitRef}
+        className={`home-board${orbiting ? ' home-board--orbit' : ''}`}
+      >
         <div className="home-board__intro" style={{ gridArea: 't' }}>
           <h1 className="home-board__title">{profile.name}</h1>
           <h3 className="home-board__subtitle">{profile.home.subtitle}</h3>

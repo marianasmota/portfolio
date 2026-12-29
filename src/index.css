@@ -23,33 +23,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dark mode — follows the system by default; the header toggle
-   (ThemeToggle) overrides it explicitly via [data-theme] and
-   remembers the choice in localStorage. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --text: rgb(237 237 237 / 75%);
-    --text-h: rgb(245 245 245 / 75%);
-    --bg: #0c0c0c;
-    --bg-soft: #1a1a1a;
-    --border: #2e2e2e;
-    --text-muted: rgb(237 237 237 / 50%);
-    --pink: #ff6098;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme='dark'] {
-  --text: rgb(237 237 237 / 75%);
-  --text-h: rgb(245 245 245 / 75%);
-  --bg: #0c0c0c;
-  --bg-soft: #1a1a1a;
-  --border: #2e2e2e;
-  --text-muted: rgb(237 237 237 / 50%);
-  --pink: #ff6098;
-  color-scheme: dark;
-}
-
 @media (max-width: 1024px) {
   :root {
     font-size: 16px;
