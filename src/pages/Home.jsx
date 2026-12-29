@@ -33,6 +33,33 @@ function BoardCard({ to, area, eyebrow, title, book, children }) {
   )
 }
 
+// A book: the cover swings open on hover like a hardback, showing the page inside.
+// `title` is only for covers whose artwork does not already have it drawn in.
+function Book({ cover, colors, title, children }) {
+  const src = `${base}${cover}`
+  return (
+    <>
+      {/* Inside page: the cover itself, blurred into glass, with the content on top */}
+      <div className="home-book__page">
+        <img className="home-book__glass" src={src} alt="" />
+        {children}
+      </div>
+      <div
+        className="home-book__cover"
+        style={{ '--endpaper': `linear-gradient(160deg, ${colors.join(', ')})` }}
+      >
+        <img className="home-book__front" src={src} alt="" />
+        {title && (
+          <span className="home-book__title" aria-hidden="true">
+            <span>{title}</span>
+          </span>
+        )}
+        <span className="home-book__back" />
+      </div>
+    </>
+  )
+}
+
 function Home() {
   const { ref: orbitRef, enabled: orbiting } = useOrbit()
 
@@ -56,39 +83,41 @@ function Home() {
             title={project.name}
             book
           >
-            {/* Inside page: the cover itself, blurred into glass, with the record on top */}
-            <div className="home-book__page">
-              <img className="home-book__glass" src={`${base}${project.image}`} alt="" />
+            <Book cover={project.image} colors={project.spine.gradient}>
               <CompactCatalog project={project} number={i + 1} />
-            </div>
-            {/* Cover: swings open on hover like a hardback */}
-            <div
-              className="home-book__cover"
-              style={{ '--endpaper': `linear-gradient(160deg, ${project.spine.gradient.join(', ')})` }}
-            >
-              <img className="home-book__front" src={`${base}${project.image}`} alt="" />
-              <span className="home-book__back" />
-            </div>
+            </Book>
           </BoardCard>
         ))}
 
-        <BoardCard to="/about" area="a" title="About">
-          <img src={`${base}about-photo-mariana.webp`} alt="" />
+        <BoardCard to="/about" area="a" title="About" book>
+          <Book
+            cover="about-cover.webp"
+            colors={['#8fae7a', '#e0672c', '#e8863a', '#fb5f8c']}
+            title="About"
+          >
+            <img className="home-book__photo" src={`${base}about-photo-mariana.webp`} alt="" />
+          </Book>
         </BoardCard>
 
-        <BoardCard to="/library" area="w" title="All work">
-          <span className="mini-shelf" aria-hidden="true">
-            {projects.map((p) => (
-              <span
-                key={p.id}
-                className="mini-shelf__book"
-                style={{
-                  background: `linear-gradient(180deg, ${p.spine.gradient.join(', ')})`,
-                  height: `${p.spine.height * 70}%`,
-                }}
-              />
-            ))}
-          </span>
+        <BoardCard to="/library" area="w" title="All books" book>
+          <Book
+            cover="all-books-cover.webp"
+            colors={['#c9f5ee', '#8df25c', '#c0bd1c', '#cc9ee6']}
+            title={'All\nbooks'}
+          >
+            <span className="mini-shelf" aria-hidden="true">
+              {projects.map((p) => (
+                <span
+                  key={p.id}
+                  className="mini-shelf__book"
+                  style={{
+                    background: `linear-gradient(180deg, ${p.spine.gradient.join(', ')})`,
+                    height: `${p.spine.height * 70}%`,
+                  }}
+                />
+              ))}
+            </span>
+          </Book>
         </BoardCard>
       </section>
 

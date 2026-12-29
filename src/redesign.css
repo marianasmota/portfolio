@@ -187,11 +187,13 @@
   height: 100%;
   padding: 0 1.25rem 22%;
   border-bottom: 0;
-  background: linear-gradient(to top, var(--border) 0 3px, transparent 3px) no-repeat bottom 22% center / 70% 100%;
+  /* the shelf line, right under the books */
+  background: linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 25%)) no-repeat bottom center / 100% 3px content-box;
 }
 
 .mini-shelf__book {
   width: 18%;
+  margin-bottom: 3px;
   border-radius: 2px 2px 0 0;
   box-shadow: inset -3px 0 0 rgb(0 0 0 / 15%);
 }
@@ -642,6 +644,41 @@
 .home-book__front {
   object-fit: cover;
   object-position: right center;
+}
+
+/* About: keep the face centred */
+.board-card--a .home-book__front {
+  object-position: center;
+}
+
+/* Inside pages of About and All books sit above the glass */
+.home-book__photo,
+.home-book__page .mini-shelf {
+  position: relative;
+  z-index: 1;
+}
+
+/* Title set like the ones drawn into the case covers: Inter semibold, white,
+   bottom right. Sized in cqw so it scales with the book, as the artwork does. */
+.home-book__title {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.home-book__title > span {
+  position: absolute;
+  right: 10.5cqw;
+  bottom: 7cqw;
+  font-family: 'Inter', var(--font-title);
+  font-weight: 600;
+  font-size: 9.36cqw;
+  line-height: 0.95;
+  color: #fff;
+  text-align: left;
+  white-space: pre;
 }
 
 /* Hinge crease on the front cover */
