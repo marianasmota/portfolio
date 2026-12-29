@@ -7,6 +7,16 @@ export const profile = {
   aboutTeaser:
     'I design the structure underneath complex, data-heavy and AI-enabled products: information architecture, taxonomies and conversational behaviour. I work at system level, not just screen level. I can design the taxonomy an AI model learns from, the conversation an assistant has, and the interface people use, and make the three consistent.',
   focusAreas: ['Design', 'Information Architecture', 'Technology'],
+  home: {
+    subtitle:
+      'Brazilian product designer based in Barcelona. I design the structure underneath AI and data products: information architecture, taxonomies and conversation.',
+  },
+  library: {
+    title: 'My work library',
+    intro:
+      'Each book is a case I worked on. Hover over a book to see its cover and read the synopsis.',
+    hint: "P.S.: be careful, don't judge a book by its cover.",
+  },
   hero: {
     greeting: "Hi, I'm ",
     name: 'Mariana Mota',
@@ -57,9 +67,22 @@ export const profile = {
 export const projects = [
   {
     id: 'personas',
+    spine: {
+      color: '#b8325f',
+      height: 1,
+      gradient: ['#2d2f78', '#7c109b', '#c022b9', '#e24aa4', '#ee779d'],
+    },
     name: 'Personas',
     description:
       'AI audience segmentation at Globo, from first idea to production. −60% time from analysis to cohort.',
+    record: [
+      { label: 'Role', value: 'Product designer, sole designer on the team', short: 'Sole product designer' },
+      { label: 'Company', value: 'Globo · Globo Ads' },
+      { label: 'Period', value: 'Nov 2025 – May 2026' },
+      { label: 'Team', value: 'PM, PO, data scientist, 2 data engineers, developer' },
+      { label: 'Status', value: 'In production' },
+      { label: 'Key result', value: '−60% time from analysis to cohort' },
+    ],
     tags: ['AI UX', 'Information Architecture', 'UX Research'],
     image: 'personas.webp',
     link: '',
@@ -67,9 +90,30 @@ export const projects = [
   },
   {
     id: 'gloria',
+    spine: {
+      color: '#2f3d63',
+      height: 0.92,
+      gradient: ['#b0dad3', '#476dd4', '#2c41db', '#2c39f4', '#787df9'],
+    },
     name: 'AI Assistant',
     description:
       "Reframed a UI refresh into a redesign of an internal AI assistant's information architecture and conversation.",
+    record: [
+      {
+        label: 'Role',
+        value: 'Information architecture, interface, conversation design',
+        short: 'IA, interface, conversation',
+      },
+      { label: 'Company', value: 'Globo' },
+      { label: 'Period', value: 'Jul – Nov 2025' },
+      { label: 'Team', value: 'PO, 2 designers, data scientist, data engineer, 2 developers' },
+      { label: 'Status', value: 'Launched to a test group of managers' },
+      {
+        label: 'Key result',
+        value: 'Became an internal reference across areas',
+        short: 'Internal reference across areas',
+      },
+    ],
     tags: ['AI UX', 'Conversation Design', 'Information Architecture'],
     image: 'gloria.webp',
     link: '',
@@ -77,9 +121,26 @@ export const projects = [
   },
   {
     id: 'ebikes',
+    spine: {
+      color: '#5f6b3a',
+      height: 0.97,
+      gradient: ['#cfe93f', '#6eab69', '#8c9b82', '#c79775', '#e66850', '#f26a87'],
+    },
     name: 'Ebikes',
     description:
       'The taxonomy and ontology an ML model learned from, turning scattered feedback into a continuous insight system.',
+    record: [
+      { label: 'Role', value: 'Research lead, information architect' },
+      { label: 'Company', value: 'Birdie, for an e-bike brand', short: 'Birdie' },
+      { label: 'Period', value: '2021' },
+      { label: 'Industry', value: 'Feedback analytics · B2B SaaS' },
+      { label: 'Tools', value: 'Miro, Notion, Tableau' },
+      {
+        label: 'Key result',
+        value: 'A continuous insight system instead of a one-off study',
+        short: 'Continuous insight system',
+      },
+    ],
     tags: ['Information Architecture', 'Research'],
     image: 'ebikes.webp',
     link: '',
@@ -87,9 +148,21 @@ export const projects = [
   },
   {
     id: 'crypto-wallet',
+    spine: {
+      color: '#b9822f',
+      height: 0.88,
+      gradient: ['#243a2a', '#2c6b36', '#2f8a3b', '#35a142', '#4cbf55'],
+    },
     name: 'Crypto Wallet',
     description:
       'Self-initiated concept: a self-custody wallet designed first for beginners.',
+    record: [
+      { label: 'Role', value: 'Solo product designer: research, UX, UI', short: 'Solo designer, research to UI' },
+      { label: 'Type', value: 'Self-initiated concept' },
+      { label: 'Period', value: 'Jan – Mar 2026' },
+      { label: 'Duration', value: '12 weeks' },
+      { label: 'Focus', value: 'Self-custody wallet designed first for beginners' },
+    ],
     tags: ['UI Design', 'UX Design'],
     image: 'crypto-wallet.webp',
     link: '',

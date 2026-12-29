@@ -9,18 +9,18 @@ function CaseStudy() {
   const study = caseStudies[id]
 
   if (!project || !study) {
-    return <Navigate to="/work" replace />
+    return <Navigate to="/library" replace />
   }
 
   const { hero } = study
 
   return (
     <article className="section case">
-      <Link className="back-link" to="/work">
-        ← Back to work
+      <Link className="back-link" to="/library">
+        ‹ Back to Library
       </Link>
 
-      <h1 className="case__title">{project.name}</h1>
+      <h1 className="case__title">{project.name} Case</h1>
 
       <img
         className="case__hero"
