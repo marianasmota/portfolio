@@ -65,8 +65,8 @@ export const profile = {
       {
         heading: 'How I work',
         paragraphs: [
-          'I start from the problem: how people think, what they expect, and where systems fail them. To me, design feels like translation, taking something tacit (a frustration, a need, a behavior no one has named yet) and turning it into something clear and usable.',
-          "AI has changed how fast I get there. I use it to analyze research videos and text files, cross-check findings across studies and prototype ideas early. I've also built my own information architecture skills and agents, which take the repetitive structural work off my plate. AI speeds up the groundwork; the judgment about what matters stays with me.",
+          'To me, design feels like translation, taking something tacit (a frustration, a need, a behavior) and turning it into something clear and usable. I start with a deep understanding of the problem, analyzing data and research to understand business and user needs, and then I prototype ideas.',
+          'I used to follow the Double Diamond, but AI has changed how fast I analyze. Now I have my own process, with information architecture skills and agents I built myself, which take the repetitive structural work off my plate. AI speeds up the groundwork; the judgment and the creativity stay with me.',
           'And now you know how someone can be creative and still like to make rules: sometimes you need a solid structure before you can make changes in a creative and fun way.',
         ],
       },
