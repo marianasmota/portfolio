@@ -179,25 +179,6 @@
   object-position: center;
 }
 
-.mini-shelf {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 4px;
-  height: 100%;
-  padding: 0 1.25rem 22%;
-  border-bottom: 0;
-  /* the shelf line, right under the books */
-  background: linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 25%)) no-repeat bottom center / 100% 3px content-box;
-}
-
-.mini-shelf__book {
-  width: 18%;
-  margin-bottom: 3px;
-  border-radius: 2px 2px 0 0;
-  box-shadow: inset -3px 0 0 rgb(0 0 0 / 15%);
-}
-
 @media (max-width: 900px) {
   .home-board {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -646,16 +627,9 @@
   object-position: right center;
 }
 
-/* About: keep the face centred */
+/* About: the face sits on the left of the artwork */
 .board-card--a .home-book__front {
-  object-position: center;
-}
-
-/* Inside pages of About and All books sit above the glass */
-.home-book__photo,
-.home-book__page .mini-shelf {
-  position: relative;
-  z-index: 1;
+  object-position: left center;
 }
 
 /* Title set like the ones drawn into the case covers: Inter semibold, white,
@@ -760,6 +734,11 @@
   font-family: var(--font-title);
   font-size: 0.6rem;
   line-height: 1.28;
+}
+
+/* The About record has more lines than the others */
+.board-card--a .mini-catalog__fields {
+  row-gap: 0.15rem;
 }
 
 .mini-catalog__fields > div {

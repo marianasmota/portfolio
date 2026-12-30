@@ -26,6 +26,21 @@ export const profile = {
       'To me, design is translation: taking something tacit, a frustration, a habit, a need no one has named yet, and giving it a structure people can use. Today I do that for AI and data products, where the structure is often invisible: the taxonomy a model learns from, the conversation an assistant has, the interface people use on top of both. I like that work best when rigour and the invisible have to share the same room.',
     ],
   },
+  // Short catalog records inside the About and All books covers on the home page
+  records: {
+    about: [
+      { label: 'Role', value: 'Designer since 2020' },
+      { label: 'Specialist', value: 'Information architecture' },
+      { label: 'Degree', value: 'Library science' },
+      { label: "Master's", value: 'Information science' },
+      { label: 'Based in', value: 'Barcelona' },
+      { label: 'Subjects', value: 'AI, information architecture, taxonomies' },
+    ],
+    allBooks: [
+      { label: 'Period', value: '2021 – 2026' },
+      { label: 'Subjects', value: 'AI UX, IA, research, UI' },
+    ],
+  },
   about: {
     greeting: "Hi, I'm Mariana 👋",
     intro:
@@ -41,7 +56,7 @@ export const profile = {
       },
       {
         heading: "Where I'm based",
-        text: "Rio de Janeiro (GMT-3), with a life shaped by curiosity about the world beyond it. I've worked with distributed teams for over six years and I'm looking for remote roles or roles in Europe.",
+        text: "Barcelona, originally from Brazil, with a life shaped by curiosity about the world. I've worked with distributed teams for over six years and I'm looking for remote roles or roles in Europe.",
         languages: 'Portuguese (native), English (full professional), Spanish (basic).',
       },
     ],

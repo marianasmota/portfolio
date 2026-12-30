@@ -52,25 +52,33 @@ function CatalogCard({ project, number, className = '', glass }) {
 const compactFields = ['Role', 'Company', 'Type', 'Period', 'Key result']
 
 export function CompactCatalog({ project, number }) {
-  const rows = project.record.filter((row) => compactFields.includes(row.label))
+  const rows = project.record
+    .filter((row) => compactFields.includes(row.label))
+    .map((row) => ({ label: row.label, value: row.short ?? row.value }))
+  return (
+    <MiniCatalog
+      call={`MM ${String(number).padStart(2, '0')}`}
+      title={project.name}
+      rows={[...rows, { label: 'Reading', value: `${readingMinutes(project.id)} min` }]}
+    />
+  )
+}
+
+export function MiniCatalog({ call, title, rows }) {
   return (
     <div className="mini-catalog" aria-hidden="true">
       <p className="mini-catalog__call">
         <span>Catalog record</span>
-        <span>MM {String(number).padStart(2, '0')}</span>
+        <span>{call}</span>
       </p>
-      <p className="mini-catalog__title">{project.name}</p>
+      <p className="mini-catalog__title">{title}</p>
       <dl className="mini-catalog__fields">
         {rows.map((row) => (
           <div key={row.label}>
             <dt>{row.label}</dt>
-            <dd>{row.short ?? row.value}</dd>
+            <dd>{row.value}</dd>
           </div>
         ))}
-        <div>
-          <dt>Reading</dt>
-          <dd>{readingMinutes(project.id)} min</dd>
-        </div>
       </dl>
     </div>
   )

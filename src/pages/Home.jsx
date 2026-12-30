@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { profile, projects } from '../data/content'
 import Contact from '../components/Contact'
-import { CompactCatalog } from '../components/CatalogCard'
+import { CompactCatalog, MiniCatalog } from '../components/CatalogCard'
 import { useOrbit } from '../components/useOrbit'
 
 const base = import.meta.env.BASE_URL
@@ -92,31 +92,27 @@ function Home() {
         <BoardCard to="/about" area="a" title="About" book>
           <Book
             cover="about-cover.webp"
-            colors={['#8fae7a', '#e0672c', '#e8863a', '#fb5f8c']}
+            colors={['#0b0070', '#8a0a78', '#fb1c74', '#e23fa5', '#dc68d8']}
             title="About"
           >
-            <img className="home-book__photo" src={`${base}about-photo-mariana.webp`} alt="" />
+            <MiniCatalog call="MM 00" title="About" rows={profile.records.about} />
           </Book>
         </BoardCard>
 
-        <BoardCard to="/library" area="w" title="All books" book>
+        <BoardCard to="/library" area="w" eyebrow="Library" title="All books" book>
           <Book
             cover="all-books-cover.webp"
             colors={['#c9f5ee', '#8df25c', '#c0bd1c', '#cc9ee6']}
             title={'All\nbooks'}
           >
-            <span className="mini-shelf" aria-hidden="true">
-              {projects.map((p) => (
-                <span
-                  key={p.id}
-                  className="mini-shelf__book"
-                  style={{
-                    background: `linear-gradient(180deg, ${p.spine.gradient.join(', ')})`,
-                    height: `${p.spine.height * 70}%`,
-                  }}
-                />
-              ))}
-            </span>
+            <MiniCatalog
+              call={`MM 01–${String(projects.length).padStart(2, '0')}`}
+              title="All books"
+              rows={[
+                { label: 'Volumes', value: `${projects.length} cases` },
+                ...profile.records.allBooks,
+              ]}
+            />
           </Book>
         </BoardCard>
       </section>
