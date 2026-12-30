@@ -139,56 +139,6 @@ main:has(.library) {
   border-top: none;
 }
 
-.about__carousel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1.5rem 0 2.5rem;
-}
-
-.about__carousel-caption {
-  margin: 0.75rem 0 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--text);
-  opacity: 0.65;
-}
-
-.about__block {
-  margin-bottom: 2rem;
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-}
-
-.about__title {
-  margin: 0 0 1.5rem;
-}
-
-.about__target {
-  color: var(--text);
-  font-style: italic;
-}
-
-.about__block--personal {
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.skill-list__item {
-  font-size: 0.85rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-
 /* Contact */
 
 .contact {
@@ -568,7 +518,6 @@ a.acc-cell {
 }
 
 /* Opening text of a page, as on the home and the library */
-.about__intro p,
 .case__intro p:not(.case__meta-line):not(.case__tagline) {
   font-size: 1.15rem;
   line-height: 1.5;

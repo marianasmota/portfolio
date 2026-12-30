@@ -42,10 +42,18 @@ export const profile = {
     ],
   },
   about: {
-    greeting: "Hi, I'm Mariana 👋",
-    intro:
-      'I design the structure underneath complex, data-heavy and AI-enabled products: information architecture, taxonomies and conversational behaviour. I work at system level, not just screen level. I can design the taxonomy an AI model learns from, the conversation an assistant has, and the interface people use, and make the three consistent.',
+    // The page title, one entry per staggered line
+    hello: ['Hi,', "I'm", 'Mariana'],
+    // Lines the About page record has on top of records.about
+    recordExtras: [
+      { label: 'Languages', value: 'Portuguese, English, Spanish (basic)' },
+      { label: 'Open to', value: 'Remote roles or roles in Europe' },
+    ],
     sections: [
+      {
+        heading: 'About me',
+        text: 'I design the structure underneath complex, data-heavy and AI-enabled products: information architecture, taxonomies and conversational behaviour. I work at system level, not just screen level. I can design the taxonomy an AI model learns from, the conversation an assistant has, and the interface people use, and make the three consistent.',
+      },
       {
         heading: 'How I got here',
         text: "I started in Library and Information Science, learning how people organise and find information. That led me to information architecture, and in 2020 to Birdie, where I built taxonomies that trained machine learning models. Most recently, at Globo, Latin America's largest media company, I've been taking AI-enabled tools for advertising and audience intelligence from first idea to production. I also hold a Master's in Information Science focused on taxonomies for recommendation systems, and I teach Information Architecture at The Starter, a Portugal-based design school.",
@@ -53,11 +61,6 @@ export const profile = {
       {
         heading: 'How I work',
         text: "I don't start from the interface. I start from the problem: how people think, what they expect, and where systems fail them. To me, design feels like translation, taking something tacit (a frustration, a need, a behaviour no one has named yet) and turning it into something clear and usable. That tension between rigour and imagination is what drew me to this field, and what keeps me here.",
-      },
-      {
-        heading: "Where I'm based",
-        text: "Barcelona, originally from Brazil, with a life shaped by curiosity about the world. I've worked with distributed teams for over six years and I'm looking for remote roles or roles in Europe.",
-        languages: 'Portuguese (native), English (full professional), Spanish (basic).',
       },
     ],
   },

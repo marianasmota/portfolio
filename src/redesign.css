@@ -214,7 +214,6 @@
 
 /* One title style for every inner page */
 .library__title,
-.about__title,
 .case__title {
   font-family: var(--font-title);
   font-weight: 500;
@@ -861,4 +860,284 @@
 
 .chapter .case__heading {
   font-size: 2rem;
+}
+
+/* About: blue page, staggered greeting, catalog record and an open spiral book.
+   The tokens change on the root so header, footer and overscroll follow. */
+
+:root:has(.about) {
+  --bg: #2110b0;
+  --bg-soft: #2c1bc4;
+  --text: #fff;
+  --text-h: #fff;
+  --text-muted: #dcd9ff;
+  --border: rgb(255 255 255 / 35%);
+}
+
+main:has(.about) {
+  max-width: 1240px;
+}
+
+.about__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+  align-items: center;
+  gap: 3rem;
+}
+
+.about__hello {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: clamp(4rem, 8.4vw, 7.1rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.about__hello > span {
+  display: block;
+}
+
+.about__hello > span:nth-child(2) {
+  margin-left: 0.4em;
+}
+
+.about__hello > span:nth-child(3) {
+  margin-left: 1em;
+}
+
+/* Index card: a red line under the heading, blue ones between the rows */
+.record-card {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 6px;
+  background: #fbf7ef;
+  color: #111;
+  font-family: var(--font-title);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 28%);
+  transform: rotate(1.2deg);
+}
+
+.record-card__call {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid #e8321f;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.record-card__fields {
+  margin: 0;
+}
+
+.record-card__fields > div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid #b9cfe6;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.record-card__fields dt {
+  color: #5c5a55;
+}
+
+.record-card__fields dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Floated, so the first rows stop at the photo and the rest run full width */
+.record-card__photo {
+  position: relative;
+  float: right;
+  width: 8.5rem;
+  margin: -2.6rem -0.4rem 0.6rem 1.25rem;
+  transform: rotate(3deg);
+}
+
+.record-card__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 5px solid #fff;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 25%);
+}
+
+.record-card__clip {
+  position: absolute;
+  top: -1.2rem;
+  right: 1.1rem;
+  width: 1.35rem;
+  overflow: visible;
+  filter: drop-shadow(1px 2px 1px rgb(0 0 0 / 35%));
+}
+
+.record-card__clip path {
+  fill: none;
+  stroke: #aeb4bd;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Open spiral book */
+.open-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1fr);
+  margin: 5.5rem 0 2rem;
+  filter: drop-shadow(0 24px 36px rgb(0 0 0 / 32%));
+}
+
+.open-book__page {
+  border-radius: 5px;
+}
+
+.open-book__page--text {
+  padding: 3rem 4.25rem 3rem 3rem;
+  background: #fbf7ef;
+  color: #111;
+}
+
+.open-book__page--collage {
+  display: grid;
+  align-items: center;
+  padding: 2rem 2rem 2rem 4rem;
+  background: #e9bdf3;
+}
+
+.open-book__page h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: -0.012em;
+  color: inherit;
+}
+
+.open-book__page p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.open-book__page section + section {
+  margin-top: 2rem;
+}
+
+.open-book__skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.15rem 1.25rem;
+  line-height: 1.5;
+}
+
+/* Edges of the pages underneath, seen in the gap */
+.open-book__spiral {
+  position: relative;
+  margin: 6px 0;
+  background: linear-gradient(90deg, #f47a38 0 14%, #d3e137 14% 26%, #17107a 26% 74%, #0f8f52 74% 86%, #e8321f 86%);
+}
+
+.open-book__spiral::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0.75rem -2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 36'%3E%3Cg%3E%3Crect x='4' y='11' width='13' height='13' rx='4' fill='%23222'/%3E%3Crect x='71' y='7' width='13' height='13' rx='4' fill='%23222'/%3E%3Cpath d='M10 18C12 13 24 13 44 12S76 8 78 14' fill='none' stroke='%235f9ccb' stroke-width='6.500' stroke-linecap='round'/%3E%3Cpath d='M10 17C12 12 24 12 44 11S76 7 78 13' fill='none' stroke='%239fd0f5' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 2.25rem no-repeat round;
+}
+
+.collage {
+  position: relative;
+  --grow: 1.2; /* sticker size; they grow from their centre line */
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-title);
+}
+
+.sticker {
+  position: absolute;
+  left: calc(var(--x) + var(--w) * (1 - var(--grow)) / 2);
+  top: var(--y);
+  width: calc(var(--w) * var(--grow));
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 28%));
+}
+
+.sticker--drag {
+  cursor: grab;
+}
+
+.sticker--drag:active {
+  cursor: grabbing;
+}
+
+.sticker svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  user-select: none;
+}
+
+@media (max-width: 1100px) {
+  .about__hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .record-card {
+    max-width: 35rem;
+  }
+
+  /* The book turns: pages stack and the spiral runs across */
+  .open-book {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1.25rem auto;
+    margin-top: 4rem;
+  }
+
+  .open-book__page--text {
+    padding: 2rem 1.5rem 3.75rem;
+  }
+
+  .open-book__page--collage {
+    justify-items: center;
+    padding: 3.75rem 1.25rem 2rem;
+  }
+
+  .collage {
+    --grow: 1;
+    max-width: 30rem;
+    height: auto;
+    aspect-ratio: 100 / 160;
+  }
+
+  .open-book__spiral {
+    margin: 0 6px;
+    background: linear-gradient(#f47a38 0 14%, #d3e137 14% 26%, #17107a 26% 74%, #0f8f52 74% 86%, #e8321f 86%);
+  }
+
+  .open-book__spiral::after {
+    inset: -1.75rem 0.5rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 88'%3E%3Cg transform='matrix(0 1 1 0 0 0)'%3E%3Crect x='4' y='11' width='13' height='13' rx='4' fill='%23222'/%3E%3Crect x='71' y='7' width='13' height='13' rx='4' fill='%23222'/%3E%3Cpath d='M10 18C12 13 24 13 44 12S76 8 78 14' fill='none' stroke='%235f9ccb' stroke-width='6.500' stroke-linecap='round'/%3E%3Cpath d='M10 17C12 12 24 12 44 11S76 7 78 13' fill='none' stroke='%239fd0f5' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 2rem 100% round no-repeat;
+  }
+}
+
+@media (max-width: 480px) {
+  .record-card {
+    padding: 1rem 1.1rem 1.25rem;
+  }
+
+  .record-card__photo {
+    width: 6.25rem;
+  }
+
+  .record-card__fields > div {
+    grid-template-columns: 4.6rem 1fr;
+    gap: 0.5rem;
+  }
 }
