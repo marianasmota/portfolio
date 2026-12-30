@@ -1038,32 +1038,6 @@ main:has(.about) {
   margin-top: 0.75rem;
 }
 
-.open-book__jobs {
-  margin-top: 1.5rem;
-}
-
-.open-book__jobs > li + li {
-  margin-top: 0.9rem;
-}
-
-.open-book__jobs h3 {
-  margin: 0 0 0.15rem;
-  font-family: var(--font-title);
-  font-weight: 500;
-  font-size: 0.95rem;
-  line-height: 1.35;
-  color: inherit;
-}
-
-.open-book__period {
-  white-space: nowrap;
-}
-
-.open-book__jobs h3 span {
-  font-weight: 400;
-  color: #5c5a55;
-}
-
 .open-book__page section + section {
   margin-top: 2rem;
 }
@@ -1093,7 +1067,7 @@ main:has(.about) {
 
 .collage {
   position: relative;
-  --grow: 1.4; /* sticker size; they grow from their centre line */
+  --grow: 1.2; /* sticker size; they grow from their centre line */
   width: 100%;
   height: 100%;
   font-family: var(--font-title);

@@ -3,9 +3,9 @@ export const profile = {
   role: 'Product Designer',
   shortTagline: 'Design, Information Architecture, Technology',
   tagline:
-    'I design the structure underneath the interface — information architecture, taxonomies and conversational behaviour for AI and data-heavy products.',
+    'I design the structure underneath the interface — information architecture, taxonomies and conversational behavior for AI and data-heavy products.',
   aboutTeaser:
-    'I design the structure underneath complex, data-heavy and AI-enabled products: information architecture, taxonomies and conversational behaviour. I work at system level, not just screen level. I can design the taxonomy an AI model learns from, the conversation an assistant has, and the interface people use, and make the three consistent.',
+    'I design the structure underneath complex, data-heavy and AI-enabled products: information architecture, taxonomies and conversational behavior. I work at system level, not just screen level. I can design the taxonomy an AI model learns from, the conversation an assistant has, and the interface people use, and make the three consistent.',
   focusAreas: ['Design', 'Information Architecture', 'Technology'],
   home: {
     subtitle:
@@ -23,7 +23,7 @@ export const profile = {
     line2: 'a Brazilian product designer based in Barcelona.',
     paragraphs: [
       "I came to design from library science, where I learned that information is only useful when someone can find it, and understand what they found. I still think that's most of the job.",
-      'To me, design is translation: taking something tacit, a frustration, a habit, a need no one has named yet, and giving it a structure people can use. Today I do that for AI and data products, where the structure is often invisible: the taxonomy a model learns from, the conversation an assistant has, the interface people use on top of both. I like that work best when rigour and the invisible have to share the same room.',
+      'To me, design is translation: taking something tacit, a frustration, a habit, a need no one has named yet, and giving it a structure people can use. Today I do that for AI and data products, where the structure is often invisible: the taxonomy a model learns from, the conversation an assistant has, the interface people use on top of both. I like that work best when rigor and the invisible have to share the same room.',
     ],
   },
   // Short catalog records inside the About and All books covers on the home page
@@ -59,40 +59,14 @@ export const profile = {
       {
         heading: 'About me',
         paragraphs: [
-          "I'm a product designer specialized in information architecture. I'm drawn to problems with layers of complexity, which are common in AI and data products. I started in library science, where I learned that information is only useful when people can find it. That idea took me to information architecture, then to Birdie, where I built taxonomies that trained machine learning models. At Globo, Latin America's largest media company, I took AI tools for advertising from first idea to production. Along the way I did a Master's on taxonomies for recommendation systems, and I now teach Information Architecture at The Starter.",
-        ],
-        jobs: [
-          {
-            role: 'Information Architecture Instructor',
-            company: 'The Starter',
-            period: '2025–Present',
-            text: 'I created and teach a 4-week course on information architecture for digital and AI-enabled products.',
-          },
-          {
-            role: 'Product Designer',
-            company: 'Globo',
-            period: '2022–2026',
-            text: 'Designed AI-enabled and data products for advertising and audience intelligence, including Personas (−60% time to segment).',
-          },
-          {
-            role: 'Information Architect',
-            company: 'Birdie',
-            period: '2020–2022',
-            text: 'Designed taxonomies and an ontology for language-model training.',
-          },
-          {
-            role: 'UX Designer',
-            company: 'Freelance',
-            period: '2017–2020',
-            text: 'Designed information architecture and navigation for websites and apps, plus creative design for social media.',
-          },
+          "I'm a product designer specialized in information architecture, drawn to the layers of complexity in AI and data products. I started in library science, where I learned that information is only useful when people can find it. Along the way I did a Master's in Information Science on taxonomies for recommendation systems, worked at Birdie and at Globo, Latin America's largest media company, and now teach Information Architecture at The Starter.",
         ],
       },
       {
         heading: 'How I work',
         paragraphs: [
-          'I start from the problem: how people think, what they expect, and where systems fail them. To me, design feels like translation, taking something tacit (a frustration, a need, a behaviour no one has named yet) and turning it into something clear and usable.',
-          "AI has changed how fast I get there. I use it to analyse research videos and text files, cross-check findings across studies and prototype ideas early. I've also built my own information architecture skills and agents, which take the repetitive structural work off my plate. AI speeds up the groundwork; the judgment about what matters stays with me.",
+          'I start from the problem: how people think, what they expect, and where systems fail them. To me, design feels like translation, taking something tacit (a frustration, a need, a behavior no one has named yet) and turning it into something clear and usable.',
+          "AI has changed how fast I get there. I use it to analyze research videos and text files, cross-check findings across studies and prototype ideas early. I've also built my own information architecture skills and agents, which take the repetitive structural work off my plate. AI speeds up the groundwork; the judgment about what matters stays with me.",
           'And now you know how someone can be creative and still like to make rules: sometimes you need a solid structure before you can make changes in a creative and fun way.',
         ],
       },

@@ -533,7 +533,7 @@ export const caseStudies = {
           { type: 'p', text: "The assistant existed. People didn't come back." },
           {
             type: 'p',
-            text: 'We were brought in to refresh the interface. The assumption was that colours, typography and a cold look were pushing users away.',
+            text: 'We were brought in to refresh the interface. The assumption was that colors, typography and a cold look were pushing users away.',
           },
           {
             type: 'p',
@@ -618,7 +618,7 @@ export const caseStudies = {
             ],
           },
           {
-            heading: 'Organised every conversation in three stages.',
+            heading: 'Organized every conversation in three stages.',
             blocks: [
               {
                 type: 'p',
@@ -698,7 +698,7 @@ export const caseStudies = {
             blocks: [
               {
                 type: 'p',
-                text: 'I benchmarked Claude and Gemini: a clean layout, neutral colours and the conversation at the centre. Less to learn, more focus on the data.',
+                text: 'I benchmarked Claude and Gemini: a clean layout, neutral colors and the conversation at the center. Less to learn, more focus on the data.',
               },
             ],
           },
@@ -864,7 +864,7 @@ export const caseStudies = {
             items: [
               '−60% time to segment',
               '75 advertisers and 139 orders supported',
-              'Standardised recommendations and a fully scalable process',
+              'Standardized recommendations and a fully scalable process',
             ],
           },
           {
@@ -887,7 +887,7 @@ export const caseStudies = {
           },
           {
             type: 'p',
-            text: "The process depended on each analyst's judgement. The last step, checking that the persona made sense, was where they felt least confident:",
+            text: "The process depended on each analyst's judgment. The last step, checking that the persona made sense, was where they felt least confident:",
           },
           {
             type: 'quote',
@@ -988,7 +988,7 @@ export const caseStudies = {
         blocks: [
           {
             type: 'p',
-            text: "The answer was a split screen: the chat suggests cohorts on one side, a query builder shapes the audience on the other. I benchmarked the builder against the DMP's own planning tool, so analysts would recognise the logic. The interface is built on Globo's design system for internal platforms, and I followed it closely. The exception was the query builder: the system had nothing like it, so I designed it from scratch.",
+            text: "The answer was a split screen: the chat suggests cohorts on one side, a query builder shapes the audience on the other. I benchmarked the builder against the DMP's own planning tool, so analysts would recognize the logic. The interface is built on Globo's design system for internal platforms, and I followed it closely. The exception was the query builder: the system had nothing like it, so I designed it from scratch.",
           },
         ],
         subsections: [
@@ -1029,7 +1029,7 @@ export const caseStudies = {
             blocks: [
               {
                 type: 'p',
-                text: 'The checkbox promised a selection the system didn\'t honour. A "+" says exactly what happens: this cohort goes into the audience. "Select all" stays for bulk work.',
+                text: 'The checkbox promised a selection the system didn\'t honor. A "+" says exactly what happens: this cohort goes into the audience. "Select all" stays for bulk work.',
               },
             ],
           },
@@ -1052,7 +1052,7 @@ export const caseStudies = {
             blocks: [
               {
                 type: 'p',
-                text: 'The business wanted many headline metrics on screen. I argued for fewer, and we prioritised two: people reached per segment group and pageviews.',
+                text: 'The business wanted many headline metrics on screen. I argued for fewer, and we prioritized two: people reached per segment group and pageviews.',
               },
             ],
           },
@@ -1116,7 +1116,7 @@ export const caseStudies = {
           {
             type: 'image',
             src: 'personas-workshop.webp',
-            alt: 'Workshop board: ideas to dream about, what\'s feasible, and what will be prioritised, voted and sized',
+            alt: 'Workshop board: ideas to dream about, what\'s feasible, and what will be prioritized, voted and sized',
           },
         ],
       },

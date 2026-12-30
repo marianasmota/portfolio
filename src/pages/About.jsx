@@ -69,24 +69,9 @@ function About() {
           {about.sections.map((s) => (
             <section key={s.heading}>
               <h2>{s.heading}</h2>
-              {s.paragraphs?.map((text) => (
+              {s.paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
-              {s.jobs && (
-                <ul className="open-book__jobs">
-                  {s.jobs.map((job) => (
-                    <li key={job.company}>
-                      <h3>
-                        {job.role}{' '}
-                        <span>
-                          · {job.company} · <span className="open-book__period">{job.period}</span>
-                        </span>
-                      </h3>
-                      <p>{job.text}</p>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </section>
           ))}
           <section>
