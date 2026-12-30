@@ -36,9 +36,27 @@ function CaseStudy() {
         </div>
       )}
 
-      {study.sections.map((section) => (
-        <div className="case__block" key={section.heading}>
-          <h2 className="section__title case__heading">{section.heading}</h2>
+      <nav className="contents" aria-labelledby="contents-title">
+        <h2 className="section__title case__heading" id="contents-title">
+          Chapters
+        </h2>
+        <ol className="contents__list">
+          {study.sections.map((section, i) => (
+            <li key={section.heading}>
+              <Link className="contents__link" to={`#chapter-${i + 1}`}>
+                <span className="contents__number">{i + 1}</span>
+                {section.heading}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {study.sections.map((section, i) => (
+        <div className="case__block chapter" id={`chapter-${i + 1}`} key={section.heading}>
+          <h2 className="section__title case__heading">
+            Chapter {i + 1} • {section.heading}
+          </h2>
 
           {section.blocks && <CaseBlocks blocks={section.blocks} />}
 

@@ -5,6 +5,8 @@
 //     sections: [{ heading, blocks?: Block[], meta?: {label,value}[],
 //                  subsections?: [{ heading, blocks: Block[] }] }] }
 //
+// Each section is a numbered chapter of the case.
+//
 // Block = { type: 'p', text } | { type: 'list', items } | { type: 'quote', text }
 export const caseStudies = {
   ebikes: {
@@ -952,7 +954,7 @@ export const caseStudies = {
         ],
       },
       {
-        heading: 'Beta research: trusted, but not used to the end',
+        heading: 'Beta research',
         blocks: [
           {
             type: 'p',

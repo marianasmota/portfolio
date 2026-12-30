@@ -33,7 +33,7 @@ main:has(.library) {
 
 .section__title {
   font-family: var(--font-title);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 2.6rem;
   line-height: 1.07;
   letter-spacing: -0.012em;
@@ -161,13 +161,8 @@ main:has(.library) {
   font-size: 1.1rem;
 }
 
-.about__block h3 {
-  margin: 0 0 0.75rem;
-}
-
-.about__lede {
-  font-size: 1.3rem;
-  color: var(--text-h);
+.about__title {
+  margin: 0 0 1.5rem;
 }
 
 .about__target {
@@ -469,10 +464,6 @@ a.acc-cell {
 }
 
 .case__title {
-  font-family: var(--font-title);
-  font-weight: 400;
-  font-size: 2.6rem;
-  letter-spacing: -0.012em;
   margin: 0 0 1.5rem;
 }
 
@@ -538,6 +529,7 @@ a.acc-cell {
 
 .case-step h3 {
   font-family: var(--font-title);
+  font-weight: 500;
   font-size: 1.1rem;
   margin-bottom: 0.75rem;
 }
@@ -575,8 +567,12 @@ a.acc-cell {
   margin-bottom: 1.25rem;
 }
 
+/* Opening text of a page, as on the home and the library */
+.about__intro p,
 .case__intro p:not(.case__meta-line):not(.case__tagline) {
   font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 .case__tagline {

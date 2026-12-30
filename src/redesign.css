@@ -210,6 +210,12 @@
 
 .library__title {
   margin: 0 0 0.75rem;
+}
+
+/* One title style for every inner page */
+.library__title,
+.about__title,
+.case__title {
   font-family: var(--font-title);
   font-weight: 500;
   font-size: clamp(2.2rem, 4.5vw, 3.4rem);
@@ -775,6 +781,7 @@
 
 .home-board--orbit {
   position: relative;
+  isolation: isolate; /* keeps the name and the books below the floating header */
   display: block;
   height: clamp(760px, 92vh, 880px);
   padding: 0;
@@ -809,4 +816,49 @@
   --tilt: 0deg;
   width: 100%;
   margin: 0 !important;
+}
+
+/* Case as a book: chapter list and numbered chapters */
+
+.contents {
+  margin-bottom: 5rem;
+}
+
+.contents__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents__link {
+  display: flex;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: var(--text-h);
+}
+
+.contents__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contents__number {
+  flex: none;
+  width: 1.5rem;
+  color: var(--text-muted);
+}
+
+.chapter {
+  margin-bottom: 0;
+  padding: 3.5rem 0 4rem;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 5rem; /* clears the floating header */
+}
+
+.chapter .case__heading {
+  font-size: 2rem;
 }
