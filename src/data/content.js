@@ -9,7 +9,7 @@ export const profile = {
   focusAreas: ['Design', 'Information Architecture', 'Technology'],
   home: {
     subtitle:
-      'Brazilian product designer based in Barcelona. I design the structure underneath AI and data products: information architecture, taxonomies and conversation.',
+      "A designer who's also a librarian? Proof you can be creative and still love making rules.",
   },
   library: {
     title: 'My work library',
@@ -29,7 +29,7 @@ export const profile = {
   // Short catalog records inside the About and All books covers on the home page
   records: {
     about: [
-      { label: 'Role', value: 'Designer since 2020' },
+      { label: 'Role', value: 'Product designer' },
       { label: 'Specialist', value: 'Information architecture' },
       { label: 'Degree', value: 'Library science' },
       { label: "Master's", value: 'Information science' },
@@ -44,35 +44,69 @@ export const profile = {
   about: {
     // The page title, one entry per staggered line
     hello: ['Hi,', "I'm", 'Mariana'],
-    // Lines the About page record has on top of records.about
-    recordExtras: [
+    // Catalog record on the About page
+    record: [
+      { label: 'Role', value: 'Product designer' },
+      { label: 'Specialist', value: 'Information architecture' },
+      { label: 'Degree', value: 'Library science' },
+      { label: "Master's", value: 'Information science' },
+      { label: 'Based in', value: 'Barcelona' },
       { label: 'Languages', value: 'Portuguese, English, Spanish (basic)' },
-      { label: 'Open to', value: 'Remote roles or roles in Europe' },
+      { label: 'Tools', value: 'Claude, Figma, Photoshop' },
     ],
+    subjects: ['AI', 'Information architecture', 'Taxonomies'],
     sections: [
       {
         heading: 'About me',
-        text: 'I design the structure underneath complex, data-heavy and AI-enabled products: information architecture, taxonomies and conversational behaviour. I work at system level, not just screen level. I can design the taxonomy an AI model learns from, the conversation an assistant has, and the interface people use, and make the three consistent.',
-      },
-      {
-        heading: 'How I got here',
-        text: "I started in Library and Information Science, learning how people organise and find information. That led me to information architecture, and in 2020 to Birdie, where I built taxonomies that trained machine learning models. Most recently, at Globo, Latin America's largest media company, I've been taking AI-enabled tools for advertising and audience intelligence from first idea to production. I also hold a Master's in Information Science focused on taxonomies for recommendation systems, and I teach Information Architecture at The Starter, a Portugal-based design school.",
+        paragraphs: [
+          "I'm a product designer specialized in information architecture. I'm drawn to problems with layers of complexity, which are common in AI and data products. I started in library science, where I learned that information is only useful when people can find it. That idea took me to information architecture, then to Birdie, where I built taxonomies that trained machine learning models. At Globo, Latin America's largest media company, I took AI tools for advertising from first idea to production. Along the way I did a Master's on taxonomies for recommendation systems, and I now teach Information Architecture at The Starter.",
+        ],
+        jobs: [
+          {
+            role: 'Information Architecture Instructor',
+            company: 'The Starter',
+            period: '2025–Present',
+            text: 'I created and teach a 4-week course on information architecture for digital and AI-enabled products.',
+          },
+          {
+            role: 'Product Designer',
+            company: 'Globo',
+            period: '2022–2026',
+            text: 'Designed AI-enabled and data products for advertising and audience intelligence, including Personas (−60% time to segment).',
+          },
+          {
+            role: 'Information Architect',
+            company: 'Birdie',
+            period: '2020–2022',
+            text: 'Designed taxonomies and an ontology for language-model training.',
+          },
+          {
+            role: 'UX Designer',
+            company: 'Freelance',
+            period: '2017–2020',
+            text: 'Designed information architecture and navigation for websites and apps, plus creative design for social media.',
+          },
+        ],
       },
       {
         heading: 'How I work',
-        text: "I don't start from the interface. I start from the problem: how people think, what they expect, and where systems fail them. To me, design feels like translation, taking something tacit (a frustration, a need, a behaviour no one has named yet) and turning it into something clear and usable. That tension between rigour and imagination is what drew me to this field, and what keeps me here.",
+        paragraphs: [
+          'I start from the problem: how people think, what they expect, and where systems fail them. To me, design feels like translation, taking something tacit (a frustration, a need, a behaviour no one has named yet) and turning it into something clear and usable.',
+          "AI has changed how fast I get there. I use it to analyse research videos and text files, cross-check findings across studies and prototype ideas early. I've also built my own information architecture skills and agents, which take the repetitive structural work off my plate. AI speeds up the groundwork; the judgment about what matters stays with me.",
+          'And now you know how someone can be creative and still like to make rules: sometimes you need a solid structure before you can make changes in a creative and fun way.',
+        ],
       },
     ],
   },
   skills: [
     'Information Architecture',
-    'Systems Thinking',
-    'AI / Conversational Design',
-    'Data-Driven Design',
-    'Product Design',
+    'Taxonomies & Ontologies',
+    'AI & Conversational Design',
+    'Data-heavy Interfaces',
     'User Research',
-    'Taxonomies',
-    'User Interface Design',
+    'UX UI Design',
+    'Heuristic Evaluation',
+    'AI-assisted Prototyping',
   ],
   contact: {
     email: 'marianamk3@gmail.com',
@@ -92,14 +126,14 @@ export const projects = [
     },
     name: 'Personas',
     description:
-      'AI audience segmentation at Globo, from first idea to production. −60% time from analysis to cohort.',
+      'AI audience segmentation at Globo, from first idea to production. −60% time to segment.',
     record: [
       { label: 'Role', value: 'Product designer, sole designer on the team', short: 'Sole product designer' },
       { label: 'Company', value: 'Globo · Globo Ads' },
       { label: 'Period', value: 'Nov 2025 – May 2026' },
       { label: 'Team', value: 'PM, PO, data scientist, 2 data engineers, developer' },
       { label: 'Status', value: 'In production' },
-      { label: 'Key result', value: '−60% time from analysis to cohort' },
+      { label: 'Key result', value: '−60% time to segment' },
     ],
     tags: ['AI UX', 'Information Architecture', 'UX Research'],
     image: 'personas.webp',

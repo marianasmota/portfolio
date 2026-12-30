@@ -2,36 +2,51 @@ import { Link } from 'react-router-dom'
 import { profile } from '../data/content'
 import StickerCollage from '../components/StickerCollage'
 
-// Library index card with a photo held by a paper clip
-function RecordCard({ rows }) {
+const asset = (file) => `${import.meta.env.BASE_URL}${file}`
+
+// Same liquid-glass record as in the Library, plus a photo held by a paper clip
+function RecordCard({ title, rows, subjects }) {
   return (
-    <aside className="record-card" aria-label="Catalog record">
-      <p className="record-card__call">
-        <span>Catalog record</span>
-        <span>MM 00</span>
-      </p>
+    <aside className="catalog-card record-card" aria-label="Catalog record">
+      <div className="record-card__tint" aria-hidden="true">
+        <img className="catalog-card__glass" src={asset('about-cover.webp')} alt="" />
+      </div>
 
       <div className="record-card__photo">
-        <img src={`${import.meta.env.BASE_URL}about-photo-mariana.webp`} alt="Mariana Mota" />
+        <img src={asset('about-photo-mariana.webp')} alt="Mariana Mota" />
         <svg className="record-card__clip" viewBox="0 0 24 62" aria-hidden="true">
           <path d="M6 18V46a6 6 0 0 0 12 0V12a8 8 0 0 0-16 0V48" />
         </svg>
       </div>
 
-      <dl className="record-card__fields">
+      <p className="catalog-card__call">
+        <span>Catalog record</span>
+        <span>MM 00</span>
+      </p>
+      <p className="catalog-card__title">{title}</p>
+
+      <dl className="catalog-card__fields">
         {rows.map((row) => (
-          <div key={row.label}>
+          <div className="catalog-card__row" key={row.label}>
             <dt>{row.label}</dt>
             <dd>{row.value}</dd>
           </div>
         ))}
       </dl>
+
+      <p className="catalog-card__subjects">
+        {subjects.map((subject, i) => (
+          <span key={subject}>
+            {i + 1}. {subject}
+          </span>
+        ))}
+      </p>
     </aside>
   )
 }
 
 function About() {
-  const { about, records, skills } = profile
+  const { about, skills } = profile
 
   return (
     <section className="section about">
@@ -46,7 +61,7 @@ function About() {
             <span key={line}>{line} </span>
           ))}
         </h1>
-        <RecordCard rows={[...records.about, ...about.recordExtras]} />
+        <RecordCard title={profile.name} rows={about.record} subjects={about.subjects} />
       </div>
 
       <div className="open-book">
@@ -54,7 +69,24 @@ function About() {
           {about.sections.map((s) => (
             <section key={s.heading}>
               <h2>{s.heading}</h2>
-              <p>{s.text}</p>
+              {s.paragraphs?.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+              {s.jobs && (
+                <ul className="open-book__jobs">
+                  {s.jobs.map((job) => (
+                    <li key={job.company}>
+                      <h3>
+                        {job.role}{' '}
+                        <span>
+                          · {job.company} · <span className="open-book__period">{job.period}</span>
+                        </span>
+                      </h3>
+                      <p>{job.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
           <section>

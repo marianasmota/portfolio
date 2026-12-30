@@ -862,7 +862,7 @@ export const caseStudies = {
           {
             type: 'list',
             items: [
-              '−60% time from analysis to cohort',
+              '−60% time to segment',
               '75 advertisers and 139 orders supported',
               'Standardised recommendations and a fully scalable process',
             ],
@@ -1076,7 +1076,7 @@ export const caseStudies = {
         blocks: [
           {
             type: 'p',
-            text: 'Personas is in production and cut the time from analysis to cohort by 60%.',
+            text: 'Personas is in production and cut the time to segment by 60%.',
           },
           {
             type: 'p',

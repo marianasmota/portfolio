@@ -906,50 +906,41 @@ main:has(.about) {
   margin-left: 1em;
 }
 
-/* Index card: a red line under the heading, blue ones between the rows */
+/* Catalog card, wide enough for a photo. The tint is clipped on its own so the
+   paper clip can stick out of the card. */
 .record-card {
-  position: relative;
-  padding: 1.25rem 1.5rem 1.5rem;
-  border-radius: 6px;
-  background: #fbf7ef;
-  color: #111;
-  font-family: var(--font-title);
-  box-shadow: 0 18px 40px rgb(0 0 0 / 28%);
-  transform: rotate(1.2deg);
+  /* dark ink and a denser glass: this card lies on blue, the others on light grey */
+  --text-h: #080808;
+  --glass: rgb(255 255 255 / 80%);
+  width: 100%;
+  isolation: isolate;
+  cursor: default;
 }
 
-.record-card__call {
-  display: flex;
-  gap: 1.5rem;
-  margin: 0;
-  padding-bottom: 0.7rem;
-  border-bottom: 2px solid #e8321f;
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.3;
+.record-card .catalog-card__glass {
+  opacity: 0.24;
 }
 
-.record-card__fields {
-  margin: 0;
+/* Block rows, so the ones below the photo use the full width */
+.record-card .catalog-card__fields {
+  display: block;
 }
 
-.record-card__fields > div {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: 0.75rem;
-  padding: 0.42rem 0;
-  border-bottom: 1px solid #b9cfe6;
-  font-size: 0.85rem;
-  line-height: 1.35;
+.record-card .catalog-card__row + .catalog-card__row {
+  margin-top: 0.45rem;
 }
 
-.record-card__fields dt {
-  color: #5c5a55;
+.record-card__tint {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
 }
 
-.record-card__fields dd {
-  margin: 0;
-  font-weight: 500;
+/* Keeps the line under the title from running behind the photo */
+.record-card .catalog-card__title {
+  display: flow-root;
 }
 
 /* Floated, so the first rows stop at the photo and the rest run full width */
@@ -957,7 +948,7 @@ main:has(.about) {
   position: relative;
   float: right;
   width: 8.5rem;
-  margin: -2.6rem -0.4rem 0.6rem 1.25rem;
+  margin: -0.5rem 0 0.6rem 1.25rem;
   transform: rotate(3deg);
 }
 
@@ -1026,13 +1017,44 @@ main:has(.about) {
   line-height: 1.5;
 }
 
+.open-book__page p + p {
+  margin-top: 0.75rem;
+}
+
+.open-book__jobs {
+  margin-top: 1.5rem;
+}
+
+.open-book__jobs > li + li {
+  margin-top: 0.9rem;
+}
+
+.open-book__jobs h3 {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: inherit;
+}
+
+.open-book__period {
+  white-space: nowrap;
+}
+
+.open-book__jobs h3 span {
+  font-weight: 400;
+  color: #5c5a55;
+}
+
 .open-book__page section + section {
   margin-top: 2rem;
 }
 
 .open-book__skills {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: auto auto; /* sized by the text */
+  justify-content: start;
   gap: 0.15rem 1.25rem;
   line-height: 1.5;
 }
@@ -1054,7 +1076,7 @@ main:has(.about) {
 
 .collage {
   position: relative;
-  --grow: 1.2; /* sticker size; they grow from their centre line */
+  --grow: 1.4; /* sticker size; they grow from their centre line */
   width: 100%;
   height: 100%;
   font-family: var(--font-title);
@@ -1128,15 +1150,15 @@ main:has(.about) {
 }
 
 @media (max-width: 480px) {
-  .record-card {
-    padding: 1rem 1.1rem 1.25rem;
+  .open-book__skills {
+    grid-template-columns: 1fr;
   }
 
   .record-card__photo {
     width: 6.25rem;
   }
 
-  .record-card__fields > div {
+  .record-card .catalog-card__row {
     grid-template-columns: 4.6rem 1fr;
     gap: 0.5rem;
   }

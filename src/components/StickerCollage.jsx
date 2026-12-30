@@ -7,6 +7,7 @@ const c = {
   pink: '#ff9fc0',
   orange: '#f47a38',
   green: '#0f8f52',
+  brat: '#8ace00',
   yellow: '#ffd93b',
   blue: '#2110b0',
   ink: '#111',
@@ -202,7 +203,7 @@ const stickers = [
   {
     name: 'VS Code',
     box: '-68 -26 136 52',
-    at: [27, 99, 42],
+    at: [16, 102, 42],
     tilt: -5,
     art: (
       <>
@@ -214,7 +215,7 @@ const stickers = [
     ),
   },
   {
-    name: 'Fleetwood Mac on vinyl',
+    name: 'Brat by Charli XCX on vinyl',
     box: '-54 -54 150 108',
     at: [2, 117, 46],
     tilt: -7,
@@ -226,18 +227,20 @@ const stickers = [
           <circle cx="44" r="34" />
           <circle cx="44" r="28" />
         </g>
-        <circle cx="44" r="16" fill={c.red} />
+        <circle cx="44" r="16" fill={c.brat} />
         <circle cx="44" r="2.5" fill="#fff" />
-        <rect x="-50" y="-50" width="84" height="100" rx="2" fill={c.cream} />
-        <g fontFamily="var(--font-serif)" fontStyle="italic" fontSize="18" fill={c.ink}>
-          <text x="-43" y="-28">
-            Fleetwood
-          </text>
-          <text x="-43" y="-10">
-            Mac
-          </text>
-        </g>
-        <path d={SPARKLE} transform="translate(12 26) scale(.36)" fill={c.red} />
+        <rect x="-50" y="-50" width="84" height="100" rx="2" fill={c.brat} />
+        {/* narrow and slightly out of focus, like the record's own lettering */}
+        <Label
+          transform="translate(-8 0) scale(.82 1)"
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="400"
+          fontSize="34"
+          fill={c.ink}
+          style={{ filter: 'blur(.5px)' }}
+        >
+          brat
+        </Label>
       </>
     ),
   },
