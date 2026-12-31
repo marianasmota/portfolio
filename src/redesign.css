@@ -817,6 +817,12 @@
   margin: 0 !important;
 }
 
+/* Set larger, so it still reads while the book is small */
+.home-board--orbit .board-card__label {
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
 /* Case as a book: chapter list and numbered chapters */
 
 .contents {

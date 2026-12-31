@@ -5,6 +5,7 @@ export const ORBIT_ORDER = ['p', 'g', 'c', 'w', 'a', 'e']
 
 const QUERY = '(min-width: 901px) and (prefers-reduced-motion: no-preference)'
 const SECONDS_PER_TURN = 70
+const REST_SCALE = 0.72 // books orbit small and grow to full size (1) under the pointer
 
 function matches() {
   return typeof window !== 'undefined' && window.matchMedia?.(QUERY).matches
@@ -13,7 +14,7 @@ function matches() {
 /*
  * Moves every [data-orbit] child of the returned ref along an ellipse,
  * clockwise, with a gentle float. Hovering or focusing a card eases the
- * whole orbit to a stop so the book can be opened and clicked.
+ * whole orbit to a stop and brings that book to full size, to be read and clicked.
  * Phones and reduced-motion users keep the static grid (enabled = false).
  */
 export function useOrbit() {
@@ -71,7 +72,7 @@ export function useOrbit() {
     let angle = 0 // radians travelled so far
     let speed = 1 // 1 = full speed, 0 = stopped (eased)
     let time = 0
-    const scales = items.map(() => 1) // eased per card
+    const scales = items.map(() => REST_SCALE) // eased per card
     let last = performance.now()
     let frame
 
@@ -84,9 +85,10 @@ export function useOrbit() {
 
       // On narrower screens the whole orbit is drawn smaller (scale, not layout width,
       // so the catalog record inside a book is never cut)
-      const fit = Math.min(1, Math.max(0.78, width / 1200))
-      const rx = Math.max(width / 2 - 110 * fit, 300)
-      const ry = height / 2 - 150 * fit
+      const fit = Math.min(1, Math.max(0.9, width / 1128))
+      // room for a full-size book (190 × 270) at every point of the ellipse
+      const rx = width / 2 - 95
+      const ry = height / 2 - 135
 
       items.forEach((el, i) => {
         if (!el) return
@@ -96,8 +98,8 @@ export function useOrbit() {
         const x = Math.cos(theta) * rx
         const y = sin * ry + Math.sin(time * 0.9 + i * 1.3) * 8
         const tilt = Math.sin(time * 0.6 + i) * 2.5
-        // a touch smaller at the back (top); the hovered card returns to full size
-        const target = el === active ? 1 : fit * (0.95 + 0.05 * sin)
+        // a touch smaller at the back (top)
+        const target = el === active ? 1 : REST_SCALE * fit * (0.97 + 0.03 * sin)
         scales[i] += (target - scales[i]) * Math.min(dt * 8, 1)
         const scale = scales[i]
         el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`
